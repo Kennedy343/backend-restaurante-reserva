@@ -21,7 +21,8 @@ Content-Type: application/json
 
 {
   "nombre": "Luis Morales",
-  "telefono": "555-5678"
+  "telefono": "555-5678",
+  "email": "luis@email.com"
 }
 
 ### POST (Error - Teléfono duplicado)

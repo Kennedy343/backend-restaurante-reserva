@@ -4,28 +4,29 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { MesasModule } from './mesas/mesas.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { ReservasModule } from './reservas/reservas.module';
-// Importa aquí los otros módulos (Clientes, Reservas) cuando los creemos
+import { ConsultasModule } from './consultas/consultas.module'; // <-- AÑADIR ESTA LÍNEA
 
 @Module({
   imports: [
-    // 1. Configuración para variables de entorno (.env)
+    // 1. Configuración de variables de entorno
     ConfigModule.forRoot({
-      isGlobal: true, // Hace que .env esté disponible en todo el proyecto
+      isGlobal: true,
+      envFilePath: '.env',
     }),
 
-    // 2. Configuración de TypeORM para PostgreSQL
+    // 2. Configuración de la Base de Datos (TypeORM)
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
         type: 'postgres',
-        host: configService.get<string>('DB_HOST', 'localhost'),
-        port: configService.get<number>('DB_PORT', 5432),
-        username: configService.get<string>('DB_USERNAME', 'postgres'),
-        password: configService.get<string>('DB_PASSWORD', 'admin'),
-        database: configService.get<string>('DB_NAME', 'reservas_db'),
-        entities: [__dirname + '/**/*.entity{.ts,.js}'], // Carga automática de entidades
-        synchronize: true, // ¡Solo para desarrollo! Sincroniza el esquema de la BD.
+        host: configService.get<string>('DB_HOST'),
+        port: configService.get<number>('DB_PORT'),
+        username: configService.get<string>('DB_USERNAME'),
+        password: configService.get<string>('DB_PASSWORD'),
+        database: configService.get<string>('DB_NAME'),
+        entities: [__dirname + '/**/*.entity{.ts,.js}'],
+        synchronize: true, // true en dev, false en prod
         autoLoadEntities: true,
       }),
     }),
@@ -34,9 +35,7 @@ import { ReservasModule } from './reservas/reservas.module';
     MesasModule,
     ClientesModule,
     ReservasModule,
-    // ClientesModule,
-    // ReservasModule,
-    // AuthModule,
+    ConsultasModule, 
   ],
   controllers: [],
   providers: [],

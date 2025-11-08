@@ -1,0 +1,49 @@
+### Variables
+@baseUrl = http://localhost:3000/api/v1
+
+### ====================
+### MÓDULO DE CONSULTAS
+### ====================
+
+# NOTA: Asume que has creado:
+# 1. Cliente 1 (Ana García)
+# 2. Mesa 1 (A1, Cap 4)
+# 3. Mesa 2 (A2, Cap 2)
+# 4. Una reserva para Mesa 1 el "2025-12-24T19:00:00.000Z" (Reserva ID 1)
+
+### GET (Consultar disponibilidad - ÉXITO)
+# Busca mesas para 2 personas a las 19:00.
+# Debería devolver la Mesa 2 (A2, Cap 2), pero no la Mesa 1 (ocupada).
+GET {{baseUrl}}/consultas/disponibilidad?fecha_hora=2025-12-24T19:00:00.000Z&personas=2
+
+### GET (Consultar disponibilidad - ÉXITO 2)
+# Busca mesas para 2 personas a las 21:00 (la reserva de las 19:00 ya no solapa).
+# Debería devolver AMBAS mesas (Mesa 1 y Mesa 2).
+GET {{baseUrl}}/consultas/disponibilidad?fecha_hora=2025-12-24T21:00:00.000Z&personas=2
+
+### GET (Consultar disponibilidad - Falla por capacidad)
+# Busca mesas para 5 personas (ninguna mesa tiene tanta capacidad).
+# No debería devolver ninguna mesa (o solo las que tengan 5+).
+GET {{baseUrl}}/consultas/disponibilidad?fecha_hora=2025-12-24T21:00:00.000Z&personas=5
+
+### GET (Error - Faltan parámetros)
+# El ValidationPipe debería fallar
+GET {{baseUrl}}/consultas/disponibilidad?personas=2
+
+
+### GET (Consultar reservas del día)
+# Debería devolver la Reserva ID 1
+GET {{baseUrl}}/consultas/reservas-dia?fecha=2025-12-24
+
+### GET (Consultar reservas de otro día)
+# Debería devolver un array vacío
+GET {{baseUrl}}/consultas/reservas-dia?fecha=2025-01-01
+
+
+### GET (Consultar historial del cliente)
+# Debería devolver la Reserva ID 1 (asumiendo que es del Cliente 1)
+GET {{baseUrl}}/consultas/historial-cliente/1
+
+### GET (Consultar historial de cliente 999)
+# Debería dar un 404
+GET {{baseUrl}}/consultas/historial-cliente/999

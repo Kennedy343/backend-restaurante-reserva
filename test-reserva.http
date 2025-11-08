@@ -15,11 +15,11 @@ POST {{baseUrl}}/reservas
 Content-Type: application/json
 
 {
-  "clienteId": 1,
-  "mesaId": 1,
-  "fecha_hora": "2025-12-24T19:00:00.000Z",
+  "clienteId": 4,
+  "mesaId": 3,
+  "fecha_hora": "2025-11-08T15:13:00-06:00",
   "numero_personas": 4,
-  "notas": "Reserva de Nochebuena"
+  "notas": "Reserva familiar"
 }
 
 ### GET (Obtener todas las reservas)

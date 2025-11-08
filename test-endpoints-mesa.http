@@ -11,9 +11,9 @@ POST {{baseUrl}}/mesas
 Content-Type: application/json
 
 {
-  "numero": "A1",
-  "capacidad": 4,
-  "ubicacion": "Ventana"
+  "numero": "A3",
+  "capacidad": 6,
+  "ubicacion": "Piso"
 }
 
 ### POST (Crear mesa 2)
@@ -51,7 +51,7 @@ PATCH {{baseUrl}}/mesas/1
 Content-Type: application/json
 
 {
-  "ubicacion": "Interior (Modificado)"
+  "ubicacion": "Ventana"
 }
 
 ### DELETE (Eliminar una mesa)
