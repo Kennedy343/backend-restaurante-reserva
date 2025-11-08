@@ -1,0 +1,56 @@
+### Variable (asegúrate de que esté definida)
+@baseUrl = http://localhost:3000/api/v1
+
+### ====================
+### MÓDULO DE USUARIOS
+### ====================
+
+### POST (Crear un nuevo usuario - STAFF)
+# @name crearUsuarioStaff
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "staff@restaurante.com",
+  "password": "PasswordSeguro123",
+  "rol": "staff"
+}
+
+### POST (Crear un nuevo usuario - ADMIN)
+# @name crearUsuarioAdmin
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "admin@restaurante.com",
+  "password": "PasswordAdmin123",
+  "rol": "admin"
+}
+
+### POST (Error - Email duplicado)
+# Intenta crear el mismo email de nuevo
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "admin@restaurante.com",
+  "password": "PasswordCualquiera",
+  "rol": "staff"
+}
+
+### POST (Error - Contraseña corta)
+# El DTO debe rechazar contraseñas < 8 caracteres
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "email": "temporal@restaurante.com",
+  "password": "123",
+  "rol": "staff"
+}
+
+
+### GET (Listar todos los usuarios)
+# VERIFICA AQUÍ: La respuesta debe mostrar los usuarios
+# pero la propiedad "password" debe estar EXCLUIDA.
+GET {{baseUrl}}/usuarios

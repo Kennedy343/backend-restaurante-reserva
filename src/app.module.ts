@@ -4,8 +4,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { MesasModule } from './mesas/mesas.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { ReservasModule } from './reservas/reservas.module';
-import { ConsultasModule } from './consultas/consultas.module'; // <-- AÑADIR ESTA LÍNEA
+import { ConsultasModule } from './consultas/consultas.module';
 import { ConfiguracionModule } from './configuracion/configuracion.module';
+import { UsuariosModule } from './usuarios/usuarios.module';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { ConfiguracionModule } from './configuracion/configuracion.module';
       envFilePath: '.env',
     }),
 
-    // 2. Configuración de la Base de Datos (TypeORM)
+    // 2. Configuración de la Base de Datos (TypeOrm)
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -27,7 +28,7 @@ import { ConfiguracionModule } from './configuracion/configuracion.module';
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_NAME'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
-        synchronize: true, // true en dev, false en prod
+        synchronize: true,
         autoLoadEntities: true,
       }),
     }),
@@ -37,7 +38,9 @@ import { ConfiguracionModule } from './configuracion/configuracion.module';
     ClientesModule,
     ReservasModule,
     ConsultasModule,
-    ConfiguracionModule, 
+    ConfiguracionModule,
+    UsuariosModule, 
+    // AuthModule, (lo añadiremos después)
   ],
   controllers: [],
   providers: [],
