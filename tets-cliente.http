@@ -1,0 +1,59 @@
+# Variables (ajusta el puerto si es necesario)
+@baseUrl = http://localhost:3000/api/v1
+
+### ====================
+### MÓDULO DE CLIENTES
+### ====================
+
+### POST (Crear un nuevo cliente)
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Ana García",
+  "telefono": "555-1234",
+  "email": "ana.garcia@email.com"
+}
+
+### POST (Crear cliente 2)
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Luis Morales",
+  "telefono": "555-5678"
+}
+
+### POST (Error - Teléfono duplicado)
+# (Ejecutar después de crear a Ana García)
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+
+{
+  "nombre": "Ana Repetida",
+  "telefono": "555-1234"
+}
+
+
+### GET (Obtener todos los clientes)
+GET {{baseUrl}}/clientes
+
+### GET (Obtener un cliente por ID)
+# (Asume que el cliente con ID 1 existe)
+GET {{baseUrl}}/clientes/1
+
+### GET (Error 404 - Cliente no encontrado)
+GET {{baseUrl}}/clientes/999
+
+### PATCH (Actualizar un cliente)
+# (Asume que el cliente con ID 1 existe)
+PATCH {{baseUrl}}/clientes/1
+Content-Type: application/json
+
+{
+  "email": "ana.garcia.actualizado@email.com"
+}
+
+### DELETE (Eliminar un cliente)
+# (Asume que el cliente con ID 2 existe)
+DELETE {{baseUrl}}/clientes/2

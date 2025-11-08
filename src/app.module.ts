@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MesasModule } from './mesas/mesas.module';
+import { ClientesModule } from './clientes/clientes.module';
 // Importa aquí los otros módulos (Clientes, Reservas) cuando los creemos
 
 @Module({
@@ -30,6 +31,7 @@ import { MesasModule } from './mesas/mesas.module';
 
     // 3. Módulos de nuestra aplicación
     MesasModule,
+    ClientesModule,
     // ClientesModule,
     // ReservasModule,
     // AuthModule,
