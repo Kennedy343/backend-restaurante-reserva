@@ -1,0 +1,35 @@
+### ====================
+### PRUEBA DE VALIDACIÓN DE HORARIOS
+### ====================
+
+# PRUEBA DE FALLO (Horario cerrado)
+# Lunes 10 de Nov 2025 a las 10:00 AM (UTC).
+# El restaurante solo abre de 18:00 a 22:00 los lunes.
+#
+# ESPERADO: Error 400 (Bad Request)
+# "El restaurante abre a las 18:00. La reserva es demasiado temprano."
+@baseUrl = http://localhost:3000/api/v1
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 1,
+  "fecha_hora": "2025-11-10T10:00:00.000Z",
+  "numero_personas": 2
+}
+
+### PRUEBA DE ÉXITO (Horario abierto)
+# Lunes 10 de Nov 2025 a las 19:00 (UTC).
+# Está dentro del horario (18:00-22:00).
+#
+# ESPERADO: Éxito 201 (Created)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 2, 
+  "fecha_hora": "2025-11-10T19:00:00.000Z",
+  "numero_personas": 2
+}

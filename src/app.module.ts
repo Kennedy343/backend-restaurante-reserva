@@ -5,6 +5,7 @@ import { MesasModule } from './mesas/mesas.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { ReservasModule } from './reservas/reservas.module';
 import { ConsultasModule } from './consultas/consultas.module'; // <-- AÑADIR ESTA LÍNEA
+import { ConfiguracionModule } from './configuracion/configuracion.module';
 
 @Module({
   imports: [
@@ -35,7 +36,8 @@ import { ConsultasModule } from './consultas/consultas.module'; // <-- AÑADIR E
     MesasModule,
     ClientesModule,
     ReservasModule,
-    ConsultasModule, 
+    ConsultasModule,
+    ConfiguracionModule, 
   ],
   controllers: [],
   providers: [],
