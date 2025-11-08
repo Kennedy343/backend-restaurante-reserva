@@ -1,0 +1,59 @@
+# Variables (ajusta el puerto si es necesario)
+@baseUrl = http://localhost:3000/api/v1
+
+### ====================
+### MÓDULO DE MESAS
+### ====================
+
+### POST (Crear una nueva mesa)
+# @name crearMesa
+POST {{baseUrl}}/mesas
+Content-Type: application/json
+
+{
+  "numero": "A1",
+  "capacidad": 4,
+  "ubicacion": "Ventana"
+}
+
+### POST (Crear mesa 2)
+POST {{baseUrl}}/mesas
+Content-Type: application/json
+
+{
+  "numero": "B2",
+  "capacidad": 2,
+  "ubicacion": "Terraza"
+}
+
+### POST (Error de validación - capacidad debe ser int)
+POST {{baseUrl}}/mesas
+Content-Type: application/json
+
+{
+  "numero": "C3",
+  "capacidad": "dos" 
+}
+
+### GET (Obtener todas las mesas)
+GET {{baseUrl}}/mesas
+
+### GET (Obtener una mesa por ID)
+# (Asume que la mesa con ID 1 existe)
+GET {{baseUrl}}/mesas/1
+
+### GET (Error 404 - Mesa no encontrada)
+GET {{baseUrl}}/mesas/999
+
+### PATCH (Actualizar una mesa)
+# (Asume que la mesa con ID 1 existe)
+PATCH {{baseUrl}}/mesas/1
+Content-Type: application/json
+
+{
+  "ubicacion": "Interior (Modificado)"
+}
+
+### DELETE (Eliminar una mesa)
+# (Asume que la mesa con ID 2 existe)
+DELETE {{baseUrl}}/mesas/2
