@@ -11,5 +11,6 @@ import { Cliente } from './entities/cliente.entity';
   ],
   controllers: [ClientesController],
   providers: [ClientesService],
+  exports: [ClientesService]
 })
 export class ClientesModule {}

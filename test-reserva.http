@@ -1,0 +1,107 @@
+### Variable de entorno (Asegúrate de que la URL base sea correcta)
+@baseUrl = http://localhost:3000/api/v1
+
+### ====================
+### MÓDULO DE RESERVAS
+### ====================
+
+# NOTA: Estas pruebas asumen que ya existe:
+# 1. Un Cliente con ID 1 (ej. Ana García)
+# 2. Una Mesa con ID 1 (ej. A1, Capacidad 4)
+
+### POST (Crear una reserva - ÉXITO)
+# Crea una reserva para Nochebuena
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 1,
+  "fecha_hora": "2025-12-24T19:00:00.000Z",
+  "numero_personas": 4,
+  "notas": "Reserva de Nochebuena"
+}
+
+### GET (Obtener todas las reservas)
+# (Debería mostrar la reserva recién creada)
+GET {{baseUrl}}/reservas
+
+### GET (Obtener una reserva por ID)
+# (Asume que la reserva anterior creó el ID 1)
+GET {{baseUrl}}/reservas/1
+
+### POST (Error - Doble reserva)
+# (Intenta volver a reservar la misma mesa a la misma hora)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 1,
+  "fecha_hora": "2025-12-24T19:00:00.000Z",
+  "numero_personas": 2
+}
+
+### POST (Error - Exceso de capacidad)
+# (La Mesa 1 tiene capacidad 4)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 1,
+  "fecha_hora": "2025-12-24T21:00:00.000Z",
+  "numero_personas": 10
+}
+
+### POST (Error - Mesa no existe)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 999,
+  "fecha_hora": "2025-12-24T21:00:00.000Z",
+  "numero_personas": 2
+}
+
+### POST (Error - Cliente no existe)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 999,
+  "mesaId": 1,
+  "fecha_hora": "2025-12-24T21:00:00.000Z",
+  "numero_personas": 2
+}
+
+### POST (Error - Mal formato de fecha)
+# (El ValidationPipe debería fallar)
+POST {{baseUrl}}/reservas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "mesaId": 1,
+  "fecha_hora": "24 de Diciembre",
+  "numero_personas": 2
+}
+
+
+### PATCH (Actualizar una reserva)
+# (Ej. para confirmarla. Asume que la reserva ID 1 existe)
+PATCH {{baseUrl}}/reservas/1
+Content-Type: application/json
+
+{
+  "estado": "confirmada"
+}
+
+### DELETE (Eliminar una reserva)
+# (Asume que la reserva ID 1 existe)
+DELETE {{baseUrl}}/reservas/1
+
+### GET (Obtener reserva eliminada)
+# (Debería dar un 404 Not Found)
+GET {{baseUrl}}/reservas/1

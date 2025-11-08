@@ -1,6 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 // Importaremos 'Reserva' cuando exista
-// import { Reserva } from '../../reservas/entities/reserva.entity';
+import { Reserva } from '../../reservas/entities/reserva.entity';
 
 @Entity('clientes') // Nombre de la tabla en PostgreSQL
 export class Cliente {
@@ -18,6 +18,6 @@ export class Cliente {
 
   // --- Relación ---
   // Descomentar cuando creemos la entidad 'Reserva'
-  // @OneToMany(() => Reserva, (reserva) => reserva.cliente)
-  // reservas: Reserva[];
+  @OneToMany(() => Reserva, (reserva) => reserva.cliente)
+  reservas: Reserva[];
 }

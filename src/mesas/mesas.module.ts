@@ -11,5 +11,6 @@ import { Mesa } from './entities/mesa.entity';
   ],
   controllers: [MesasController],
   providers: [MesasService],
+  exports: [MesasService]
 })
 export class MesasModule {}
