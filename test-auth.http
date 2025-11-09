@@ -1,0 +1,56 @@
+### Variables
+@baseUrl = http://localhost:3000/api/v1
+# @token = TU_TOKEN_JWT_AQUI
+
+### ====================
+### MÓDULO DE AUTENTICACIÓN
+### ====================
+
+# NOTA: Asegúrate de que el usuario "staff@restaurante.com" exista.
+# Si no lo has creado, ejecuta la primera petición de tu archivo test-usuarios.http:
+#
+# POST {{baseUrl}}/usuarios
+# Content-Type: application/json
+# { "email": "staff@restaurante.com", "password": "PasswordSeguro123", "rol": "staff" }
+
+
+### POST (Login - ÉXITO)
+# @name loginStaff
+# Recibe las credenciales y debe devolver un JWT
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "staff@restaurante.com",
+  "password": "PasswordSeguro123"
+}
+
+### POST (Login - ERROR: Contraseña incorrecta)
+# ESPERADO: 401 Unauthorized
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "staff@restaurante.com",
+  "password": "PasswordIncorrecta"
+}
+
+### POST (Login - ERROR: Usuario no existe)
+# ESPERADO: 401 Unauthorized
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "noexiste@restaurante.com",
+  "password": "PasswordSeguro123"
+}
+
+### POST (Login ADMIN - Paso 1)
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@restaurante.com",
+  "password": "PasswordAdmin123"
+}

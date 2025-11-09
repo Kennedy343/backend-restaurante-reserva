@@ -1,12 +1,17 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+
+// Tus módulos existentes
 import { MesasModule } from './mesas/mesas.module';
 import { ClientesModule } from './clientes/clientes.module';
 import { ReservasModule } from './reservas/reservas.module';
 import { ConsultasModule } from './consultas/consultas.module';
 import { ConfiguracionModule } from './configuracion/configuracion.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
+// El nuevo módulo
+import { AuthModule } from './auth/auth.module'; // <-- ¡AÑADIR ESTA LÍNEA!
+import { AbilityModule } from './ability/ability.module';
 
 @Module({
   imports: [
@@ -39,8 +44,9 @@ import { UsuariosModule } from './usuarios/usuarios.module';
     ReservasModule,
     ConsultasModule,
     ConfiguracionModule,
-    UsuariosModule, 
-    // AuthModule, (lo añadiremos después)
+    UsuariosModule,
+    AuthModule,
+    AbilityModule, 
   ],
   controllers: [],
   providers: [],

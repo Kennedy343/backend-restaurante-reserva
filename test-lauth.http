@@ -1,0 +1,72 @@
+### Variables
+@baseUrl = http://localhost:3000/api/v1
+# NOTA: Reemplaza este token después de ejecutar el Login exitoso (Paso 1)
+@adminToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiYWRtaW5AcmVzdGF1cmFudGUuY29tIiwicm9sIjoiYWRtaW4iLCJpYXQiOjE3NjI2NTM5ODYsImV4cCI6MTc2Mjc0MDM4Nn0.NkC3TM1mlVau36hQeIv-eZ9Sf80mahZSoEhmnLqh8D8
+@staffToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImVtYWlsIjoic3RhZmZAcmVzdGF1cmFudGUuY29tIiwicm9sIjoic3RhZmYiLCJpYXQiOjE3NjI2NTQwMDUsImV4cCI6MTc2Mjc0MDQwNX0.5xr3h4eKG5OkvFDaSJfhIIBEUcAEq7TaLk0krF7zjvQ
+
+### ====================================
+### PASO 1: OBTENER TOKENS (Pruebas de Login)
+### ====================================
+
+# 1. Login ADMIN (Necesitas un usuario ADMIN creado previamente)
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@restaurante.com",
+  "password": "PasswordAdmin123"
+}
+# Copia el access_token y pégalo en la variable @adminToken
+
+### 2. Login STAFF (Necesitas un usuario STAFF creado previamente)
+# @name staffLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "staff@restaurante.com",
+  "password": "PasswordSeguro123"
+}
+# Copia el access_token y pégalo en la variable @staffToken
+
+### ====================================
+### PASO 2: PRUEBAS DE SEGURIDAD EN CONFIGURACIÓN
+### ====================================
+
+# 3. PRUEBA FALLIDA: SIN TOKEN
+# ESPERADO: 401 Unauthorized (Falla el JwtAuthGuard)
+GET {{baseUrl}}/configuracion
+
+### 4. PRUEBA FALLIDA: TOKEN DE STAFF
+# El STAFF NO tiene permiso 'manage' para Configuracion.
+# ESPERADO: 403 Forbidden (Falla el RolesGuard / CASL)
+GET {{baseUrl}}/configuracion
+Authorization: Bearer {{staffToken}}
+
+### 5. PRUEBA EXITOSA: TOKEN DE ADMIN (Lectura)
+# El ADMIN tiene permiso 'manage' en 'all'.
+# ESPERADO: 200 OK
+GET {{baseUrl}}/configuracion
+Authorization: Bearer {{adminToken}}
+
+### 6. PRUEBA EXITOSA: TOKEN DE ADMIN (Actualización)
+# El ADMIN actualiza el intervalo de reservas.
+# ESPERADO: 200 OK
+PATCH {{baseUrl}}/configuracion
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "intervalo_reservas_minutos": 60
+}
+
+### 7. PRUEBA FALLIDA: STAFF INTENTA ACTUALIZAR
+# ESPERADO: 403 Forbidden (Falla el RolesGuard / CASL)
+PATCH {{baseUrl}}/configuracion
+Content-Type: application/json
+Authorization: Bearer {{staffToken}}
+
+{
+  "intervalo_reservas_minutos": 30
+}
